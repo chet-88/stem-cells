@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stem Cells — Medical Moment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #050d1a;
+      --surface: #0a1628;
+      --surface2: #0f2040;
+      --accent: #00c9ff;
+      --accent2: #7b61ff;
+      --accent3: #00ff9d;
+      --text: #e8f0fe;
+      --muted: #7a90b0;
+      --border: rgba(0,201,255,0.15);
+      --glow: rgba(0,201,255,0.08);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── READING PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3));
+      z-index: 200;
+      transition: width 0.1s linear;
+      box-shadow: 0 0 8px rgba(0,201,255,0.6);
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(5,13,26,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,201,255,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(123,97,255,0.1) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 20% 70%, rgba(0,255,157,0.06) 0%, transparent 50%);
+    }
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0;
+      animation: float-up linear infinite;
+    }
+    @keyframes float-up {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(0,201,255,0.1);
+      border: 1px solid rgba(0,201,255,0.3);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+      animation: fade-in 0.8s ease both;
+    }
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+      animation: fade-in 0.9s 0.1s ease both;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+      animation: fade-in 1s 0.2s ease both;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fade-in 1s 0.3s ease both;
+    }
+    .btn {
+      padding: 0.75rem 1.8rem;
+      border-radius: 999px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.25s;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: var(--bg); }
+    .btn-primary:hover {
+      background: #33d4ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,201,255,0.3);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--muted);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      animation: fade-in 1s 0.8s ease both;
+    }
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scroll-pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes scroll-pulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50% { opacity: 1; transform: scaleY(1.1); }
+    }
+
+    /* ── CELL DIVISION CANVAS ── */
+    #cell-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    /* ── STATS COUNTERS ── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1.25rem;
+      margin: 3rem 0;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .stat-box:hover {
+      border-color: rgba(0,201,255,0.35);
+      transform: translateY(-3px);
+    }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .section-intro {
+      color: var(--muted);
+      max-width: 640px;
+      margin-bottom: 3rem;
+      font-size: 1.05rem;
+    }
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--border), transparent);
+      margin: 0 auto;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--glow);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .card:hover {
+      border-color: rgba(0,201,255,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,201,255,0.08);
+    }
+    .card:hover::before { opacity: 1; }
+
+    /* ── HOW IT WORKS ── */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .step-card:hover {
+      border-color: rgba(0,201,255,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,201,255,0.08);
+    }
+    .step-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: rgba(0,201,255,0.12);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      transition: color 0.3s;
+    }
+    .step-card:hover .step-num { color: rgba(0,201,255,0.25); }
+    .step-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+    .step-text { font-size: 0.9rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── TYPES TABS ── */
+    .types-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .types-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .type-tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align: left;
+    }
+    .type-tab.active {
+      border-color: var(--accent);
+      background: rgba(0,201,255,0.08);
+    }
+    .type-tab:hover:not(.active) { border-color: rgba(0,201,255,0.3); }
+    .type-tab-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .type-tab-sub { font-size: 0.78rem; color: var(--muted); }
+    .type-detail {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .type-detail-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .type-detail-tag {
+      display: inline-block;
+      background: rgba(0,201,255,0.1);
+      border: 1px solid rgba(0,201,255,0.25);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .type-detail-text { font-size: 0.92rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── DIFFERENTIATION SIMULATOR ── */
+    .simulator-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 3rem;
+    }
+    .sim-label {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .sim-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .sim-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 2rem; }
+    .sim-stage {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .sim-cell-area {
+      flex-shrink: 0;
+    }
+    .sim-canvas-wrap {
+      width: 140px;
+      height: 140px;
+      position: relative;
+    }
+    #sim-canvas {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,201,255,0.3);
+    }
+    .sim-arrow {
+      font-size: 1.8rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .sim-targets {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+    .sim-btn {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem 1.1rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      text-align: center;
+      min-width: 90px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+    }
+    .sim-btn:hover {
+      border-color: var(--accent);
+      background: rgba(0,201,255,0.08);
+      transform: translateY(-2px);
+    }
+    .sim-btn.active {
+      border-color: var(--accent2);
+      background: rgba(123,97,255,0.12);
+    }
+    .sim-btn-icon { font-size: 1.5rem; display: block; margin-bottom: 0.2rem; }
+    .sim-btn-label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; }
+    .sim-info {
+      margin-top: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--surface2);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.7;
+      min-height: 64px;
+      transition: all 0.3s;
+    }
+    .sim-info strong { color: var(--accent); font-weight: 600; }
+
+    /* ── COMPARISON SLIDER ── */
+    .comparison-wrap {
+      margin: 2.5rem 0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      position: relative;
+      user-select: none;
+      background: var(--surface);
+    }
+    .comparison-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .comparison-header-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    .comparison-tabs {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .comp-tab {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+      letter-spacing: 0.04em;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .comp-tab.active {
+      background: rgba(0,201,255,0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .comparison-body {
+      position: relative;
+      height: 320px;
+      overflow: hidden;
+      cursor: ew-resize;
+    }
+    .comp-panel {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: stretch;
+    }
+    .comp-side {
+      flex: 1;
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .comp-left { background: rgba(255,107,107,0.04); border-right: 1px solid rgba(255,107,107,0.2); }
+    .comp-right { background: rgba(0,255,157,0.04); }
+    .comp-side-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .comp-left .comp-side-label { color: #ff6b6b; }
+    .comp-right .comp-side-label { color: var(--accent3); }
+    .comp-side-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .comp-side-text { font-size: 0.84rem; color: var(--muted); line-height: 1.7; }
+    .comp-item { display: flex; gap: 0.6rem; margin-bottom: 0.6rem; font-size: 0.83rem; color: var(--muted); }
+    .comp-dot { width: 5px; height: 5px; border-radius: 50%; flex-shrink: 0; margin-top: 0.55rem; }
+    .comp-dot-red { background: #ff6b6b; }
+    .comp-dot-green { background: var(--accent3); }
+    .comp-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      cursor: ew-resize;
+      transform: translateX(-50%);
+      z-index: 10;
+      left: 50%;
+      transition: left 0s;
+      box-shadow: 0 0 12px rgba(0,201,255,0.4);
+    }
+    .comp-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--bg);
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(0,201,255,0.5);
+    }
+    .comp-clip-left {
+      position: absolute;
+      inset: 0;
+      right: 50%;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .comp-clip-left .comp-panel { width: 200%; }
+
+    /* ── PATIENT JOURNEY ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2.5rem;
+      padding-left: 1.5rem;
+      cursor: pointer;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -2.55rem;
+      top: 0.35rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+      box-shadow: 0 0 0 3px rgba(0,201,255,0.2);
+      transition: box-shadow 0.3s;
+    }
+    .timeline-item:hover .timeline-dot { box-shadow: 0 0 0 6px rgba(0,201,255,0.15); }
+    .timeline-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text);
+    }
+    .timeline-body {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .timeline-body.open { max-height: 400px; }
+    .timeline-toggle {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 0.3rem;
+      display: inline-block;
+    }
+
+    /* ── WHY / PROS CONS ── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .pros-card {
+      background: rgba(0,255,157,0.04);
+      border: 1px solid rgba(0,255,157,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .cons-card {
+      background: rgba(255,80,80,0.04);
+      border: 1px solid rgba(255,80,80,0.2);
+      border-radius: 16px;
+      padding: 2rem;
+    }
+    .pros-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent3);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .cons-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ff6b6b;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pro-item, .con-item {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .pro-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent3); flex-shrink: 0; margin-top: 0.5rem; }
+    .con-dot { width: 6px; height: 6px; border-radius: 50%; background: #ff6b6b; flex-shrink: 0; margin-top: 0.5rem; }
+
+    /* ── SCIENTISTS ── */
+    .scientists-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .scientist-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .scientist-card::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 120px; height: 120px;
+      background: radial-gradient(circle, rgba(0,201,255,0.08), transparent);
+      border-radius: 50%;
+      transform: translate(30%, -30%);
+    }
+    .scientist-card:hover {
+      border-color: rgba(0,201,255,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 50px rgba(0,201,255,0.08);
+    }
+    .scientist-avatar {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--bg);
+      margin-bottom: 1.25rem;
+    }
+    .scientist-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .scientist-role {
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+    .scientist-info { display: flex; flex-direction: column; gap: 0.6rem; }
+    .info-row { display: flex; gap: 0.75rem; font-size: 0.85rem; }
+    .info-label {
+      color: var(--muted);
+      min-width: 70px;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding-top: 0.05rem;
+    }
+    .info-value { color: var(--text); line-height: 1.5; }
+
+    /* ── ENV & ETHICS ── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .impact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      transition: all 0.3s;
+    }
+    .impact-card:hover {
+      border-color: rgba(0,201,255,0.3);
+      transform: translateY(-3px);
+    }
+    .impact-icon { font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--accent); font-weight: 700; }
+    .impact-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .impact-text { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+    /* ethics accordion */
+    .ethics-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .ethics-item.open { border-color: rgba(0,201,255,0.4); }
+    .ethics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 1.5rem;
+      cursor: pointer;
+      background: var(--surface);
+      transition: background 0.2s;
+    }
+    .ethics-header:hover { background: var(--surface2); }
+    .ethics-q {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+    .ethics-arrow { color: var(--accent); font-size: 1rem; transition: transform 0.3s; }
+    .ethics-item.open .ethics-arrow { transform: rotate(180deg); }
+    .ethics-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: var(--surface); }
+    .ethics-body.open { max-height: 300px; }
+    .ethics-body-inner { padding: 0 1.5rem 1.25rem; font-size: 0.88rem; color: var(--muted); line-height: 1.75; }
+
+    /* ── QUIZ ── */
+    .quiz-container {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .quiz-question {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.4;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+    .quiz-option {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem 1.25rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: left;
+      color: var(--text);
+      transition: all 0.2s;
+      font-family: 'DM Sans', sans-serif;
+    }
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: rgba(0,201,255,0.08);
+    }
+    .quiz-option.correct { border-color: var(--accent3); background: rgba(0,255,157,0.1); color: var(--accent3); }
+    .quiz-option.wrong { border-color: #ff6b6b; background: rgba(255,107,107,0.1); color: #ff6b6b; }
+    .quiz-feedback { font-size: 0.9rem; margin-bottom: 1.25rem; min-height: 1.5rem; font-weight: 500; }
+    .quiz-feedback.correct { color: var(--accent3); }
+    .quiz-feedback.wrong { color: #ff6b6b; }
+    .quiz-progress { display: flex; gap: 0.4rem; margin-bottom: 1.5rem; }
+    .quiz-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); transition: background 0.3s; }
+    .quiz-dot.done { background: var(--accent); }
+    .quiz-dot.current { background: var(--accent2); }
+    .quiz-score { text-align: center; padding: 2rem; }
+    .quiz-score-num { font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800; color: var(--accent); }
+
+    /* ── EFFECTS ── */
+    .effects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .effect-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .effect-card:hover {
+      border-color: rgba(123,97,255,0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(123,97,255,0.08);
+    }
+    .effect-icon { font-size: 1.4rem; margin-bottom: 0.75rem; color: var(--accent2); font-weight: 700; }
+    .effect-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--accent2);
+    }
+    .effect-text { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    footer strong { color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fade-in {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .types-container { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+      .scientists-grid { grid-template-columns: 1fr; }
+      section { padding: 4rem 1.25rem; }
+      .sim-stage { flex-direction: column; }
+      .sim-arrow { transform: rotate(90deg); }
+    }
+
+    .section-alt {
+      background: linear-gradient(to bottom, transparent, rgba(10,22,40,0.5), transparent);
+    }
+  </style>
+</head>
+<body>
+
+<!-- READING PROGRESS -->
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">STEM CELLS</div>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#patient">Patient Journey</a></li>
+    <li><a href="#why">Why It's Used</a></li>
+    <li><a href="#science">Science</a></li>
+    <li><a href="#effects">Effects</a></li>
+    <li><a href="#proscons">Pros & Cons</a></li>
+    <li><a href="#environment">Environment</a></li>
+    <li><a href="#ethics">Ethics</a></li>
+    <li><a href="#scientists">Scientists</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <canvas id="cell-canvas"></canvas>
+  <div class="particles" id="particles"></div>
+  <div class="hero-badge">Biology — Cellular Technology</div>
+  <h1>Your Body's<br/><span>Built-In</span><br/>Repair Kit</h1>
+  <p class="hero-sub">A guide to stem cell technology — what it is, how it works, and what to expect before, during, and after treatment.</p>
+  <div class="hero-cta">
+    <a href="#how" class="btn btn-primary">Start Learning</a>
+    <a href="#quiz" class="btn btn-ghost">Take the Quiz</a>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    SCROLL
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- STATS SECTION -->
+<section class="reveal" style="padding-top:3rem;padding-bottom:3rem;">
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num" data-target="200" data-suffix="+">0</div>
+      <div class="stat-label">Cell types stem cells can become</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-target="1" data-prefix="~" data-suffix="M+">0</div>
+      <div class="stat-label">Transplants performed worldwide</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-target="1956" data-suffix="">0</div>
+      <div class="stat-label">Year of the first successful bone marrow transplant</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-target="4" data-suffix=" factors">0</div>
+      <div class="stat-label">Yamanaka factors needed to reprogram a cell</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" data-target="80" data-suffix="%+">0</div>
+      <div class="stat-label">Success rate for leukemia treated with transplant</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="reveal">
+  <div class="section-label">Section 1</div>
+  <h2 class="section-title">How Stem Cell Therapy Works</h2>
+  <p class="section-intro">Stem cells are undifferentiated cells — they haven't been assigned a job yet, which makes them incredibly powerful tools for repair and regeneration.</p>
+
+  <h3 style="font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; margin-bottom:1.25rem; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">Types of Stem Cells — Click to Explore</h3>
+
+  <div class="types-container" style="margin-bottom:3rem;">
+    <div class="types-tabs">
+      <div class="type-tab active" onclick="showType('esc')">
+        <div class="type-tab-label">Embryonic Stem Cells (ESCs)</div>
+        <div class="type-tab-sub">Pluripotent · Most versatile</div>
+      </div>
+      <div class="type-tab" onclick="showType('adult')">
+        <div class="type-tab-label">Adult Stem Cells</div>
+        <div class="type-tab-sub">Multipotent · Already in clinical use</div>
+      </div>
+      <div class="type-tab" onclick="showType('ipsc')">
+        <div class="type-tab-label">Induced Pluripotent (iPSCs)</div>
+        <div class="type-tab-sub">Reprogrammed · No ethical concerns</div>
+      </div>
+    </div>
+    <div class="type-detail" id="type-detail">
+      <div class="type-detail-title" id="type-name">Embryonic Stem Cells</div>
+      <div class="type-detail-tag" id="type-tag">PLURIPOTENT</div>
+      <div class="type-detail-text" id="type-text">Derived from the inner cell mass of early-stage blastocysts (fertilized eggs at around 4–5 days of development). These cells are pluripotent, meaning they can become virtually any of the 200+ specialized cell types in the human body — muscle, nerve, blood, organ tissue, and more. Their versatility makes them powerful, though their use raises ethical questions about embryo use.</div>
+    </div>
+  </div>
+
+  <!-- DIFFERENTIATION SIMULATOR -->
+  <div class="simulator-wrap">
+    <div class="sim-label">Interactive</div>
+    <div class="sim-title">Differentiation Simulator</div>
+    <div class="sim-sub">Select a target cell type to see how a stem cell specializes — this process is called differentiation.</div>
+    <div class="sim-stage">
+      <div class="sim-cell-area">
+        <div class="sim-canvas-wrap">
+          <canvas id="sim-canvas" width="140" height="140"></canvas>
+        </div>
+      </div>
+      <div class="sim-arrow">→</div>
+      <div class="sim-targets">
+        <button class="sim-btn" onclick="differentiate('neuron', this)">
+          <span class="sim-btn-icon">🧠</span>
+          <span class="sim-btn-label">Neuron</span>
+        </button>
+        <button class="sim-btn" onclick="differentiate('blood', this)">
+          <span class="sim-btn-icon">🩸</span>
+          <span class="sim-btn-label">Blood Cell</span>
+        </button>
+        <button class="sim-btn" onclick="differentiate('muscle', this)">
+          <span class="sim-btn-icon">💪</span>
+          <span class="sim-btn-label">Muscle Cell</span>
+        </button>
+        <button class="sim-btn" onclick="differentiate('bone', this)">
+          <span class="sim-btn-icon">🦴</span>
+          <span class="sim-btn-label">Bone Cell</span>
+        </button>
+        <button class="sim-btn" onclick="differentiate('skin', this)">
+          <span class="sim-btn-icon">🫶</span>
+          <span class="sim-btn-label">Skin Cell</span>
+        </button>
+        <button class="sim-btn" onclick="differentiate('liver', this)">
+          <span class="sim-btn-icon">🫁</span>
+          <span class="sim-btn-label">Liver Cell</span>
+        </button>
+      </div>
+    </div>
+    <div class="sim-info" id="sim-info">Select a cell type above to begin differentiation. The stem cell will transform to show what it becomes.</div>
+  </div>
+
+  <h3 style="font-family:'Syne',sans-serif; font-size:1rem; font-weight:700; margin-bottom:1.25rem; color:var(--muted); letter-spacing:0.05em; text-transform:uppercase;">The 4-Step Clinical Process</h3>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-title">Harvest</div>
+      <div class="step-text">Stem cells are collected from the patient (autologous) or a compatible donor (allogeneic). Sources include bone marrow, peripheral blood, adipose tissue, or umbilical cord blood.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-title">Process</div>
+      <div class="step-text">In a laboratory, cells are purified, expanded in culture, and sometimes guided toward a specific target cell lineage using growth factors and specialized culture conditions.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-title">Administer</div>
+      <div class="step-text">Cells are delivered to the patient via intravenous infusion, direct tissue injection, or surgical implantation — depending on the condition being treated.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-title">Engraftment</div>
+      <div class="step-text">Transplanted cells migrate to the affected area and begin repair through differentiation, paracrine signaling, or immunomodulation. Recovery monitoring begins.</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <div style="font-family:'Syne',sans-serif; font-size:0.85rem; font-weight:700; color:var(--accent); margin-bottom:0.75rem; letter-spacing:0.06em; text-transform:uppercase;">How They Actually Repair Tissue</div>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap:1.25rem;">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;margin-bottom:0.4rem;">Differentiation</div>
+        <div style="font-size:0.83rem;color:var(--muted);">Stem cells directly become the specific cell type needed to replace damaged tissue — the most direct repair method.</div>
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;margin-bottom:0.4rem;">Paracrine Signaling</div>
+        <div style="font-size:0.83rem;color:var(--muted);">Stem cells release chemical signals (growth factors and cytokines) that stimulate the body's existing repair systems — indirect but powerful.</div>
+      </div>
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:0.88rem;font-weight:700;margin-bottom:0.4rem;">Immunomodulation</div>
+        <div style="font-size:0.83rem;color:var(--muted);">Mesenchymal stem cells (MSCs) suppress overactive immune responses and reduce chronic inflammation to create a better healing environment.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PATIENT JOURNEY -->
+<section id="patient" class="section-alt reveal">
+  <div class="section-label">Section 2</div>
+  <h2 class="section-title">What to Expect as a Patient</h2>
+  <p class="section-intro">The experience varies depending on the condition and transplant type, but it generally follows these stages. Click each stage to expand.</p>
+
+  <div class="timeline">
+    <div class="timeline-item" onclick="toggleTimeline(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-title">Conditioning Phase</div>
+      <div class="timeline-toggle">Click to expand ↓</div>
+      <div class="timeline-body">
+        Before anything else, patients undergo a conditioning phase — typically high-dose chemotherapy, sometimes combined with total-body irradiation. This eliminates diseased cells, clears space in the bone marrow, and suppresses the immune system enough that new cells won't be rejected. It temporarily cripples the immune system and the body's ability to produce blood cells. Common side effects include nausea, vomiting, diarrhea, and painful mouth and throat sores.
+      </div>
+    </div>
+    <div class="timeline-item" onclick="toggleTimeline(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-title">Stem Cell Collection</div>
+      <div class="timeline-toggle">Click to expand ↓</div>
+      <div class="timeline-body">
+        Collection happens either before or after conditioning, depending on whether cells come from the patient or a donor. Bone marrow harvesting uses a large needle inserted into the pelvis under general anesthesia. An increasingly common alternative — leukapheresis — involves injections (usually G-CSF) that push stem cells from the marrow into the bloodstream, where they're filtered out by a machine.
+      </div>
+    </div>
+    <div class="timeline-item" onclick="toggleTimeline(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-title">Day Zero — Transplant Day</div>
+      <div class="timeline-toggle">Click to expand ↓</div>
+      <div class="timeline-body">
+        Transplant day itself is relatively uneventful from the patient's perspective. The stem cell infusion is delivered intravenously through a central catheter — similar to a blood transfusion — and takes one to five hours. The real work happens inside the body as it begins engraftment.
+      </div>
+    </div>
+    <div class="timeline-item" onclick="toggleTimeline(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-title">Engraftment Period (10–21 Days)</div>
+      <div class="timeline-toggle">Click to expand ↓</div>
+      <div class="timeline-body">
+        Engraftment is the process by which transplanted cells migrate to the bone marrow and begin producing new blood cells. During this window, the immune system is essentially non-functional, leaving patients highly vulnerable to infection. They remain hospitalized for three to four weeks. For those who received donor cells, a significant risk is graft-versus-host disease (GVHD) — where the new immune cells mistakenly attack the patient's own body.
+      </div>
+    </div>
+    <div class="timeline-item" onclick="toggleTimeline(this)">
+      <div class="timeline-dot"></div>
+      <div class="timeline-title">Recovery After Discharge</div>
+      <div class="timeline-toggle">Click to expand ↓</div>
+      <div class="timeline-body">
+        Recovery extends well beyond discharge. Most patients need six to twelve months — sometimes longer — for blood counts to normalize and the immune system to function reliably. During this period, close medical monitoring continues and patients must take strict precautions against infection. Many patients report fatigue, mood changes, and other lasting effects from both the conditioning regimen and the transplant itself.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY IT'S USED -->
+<section id="why" class="reveal">
+  <div class="section-label">Section 3</div>
+  <h2 class="section-title">Why Stem Cell Therapy?</h2>
+  <p class="section-intro">The core reason comes down to what conventional medicine simply cannot do — rebuild tissue that's already been destroyed.</p>
+
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem; margin-bottom:2rem;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;">Beyond Symptom Management</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Traditional medicine controls symptoms — it reduces inflammation or relieves pain, but can't rebuild destroyed tissue. Stem cells can actually repair and replace damaged cells, addressing the root cause rather than masking it.</div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;">The Next Chapter in Transplantation</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7;">The global shortage of donor organs means patients often deteriorate while waiting. Stem cell therapy works at the cellular level — no full organ needed. Autologous transplants use your own cells, so there's no rejection risk and no donor required.</div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;">Supercharging Chemotherapy</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7;">For blood cancers like leukemia, stem cell transplants allow doctors to use much higher chemo doses than normally safe. The therapy reverses the bone marrow damage those doses cause — turning a dangerous treatment into a potentially curative one.</div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.5rem;">Minimally Invasive</div>
+      <div style="font-size:0.85rem;color:var(--muted);line-height:1.7;">Stem cell injections can be targeted precisely to the problem area, avoiding the blood clot risks, infection risks, and long recovery periods that come with traditional open surgery.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCIENCE -->
+<section id="science" class="section-alt reveal">
+  <div class="section-label">Section 4</div>
+  <h2 class="section-title">How It Changed What We Know About Cells</h2>
+  <p class="section-intro">Beyond treatment, stem cell research has fundamentally reshaped how scientists understand cells, cancer, and human biology.</p>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.75rem;color:var(--accent);">Differentiation Isn't One-Way</div>
+      <div style="font-size:0.87rem;color:var(--muted);line-height:1.75;">Before 2006, scientists believed that once a cell specialized, it stayed that way permanently. Shinya Yamanaka proved otherwise — by introducing just four transcription factors, he showed that fully mature adult cells could be reprogrammed back to a pluripotent state. This revealed that cell identity isn't fixed in the DNA, but actively maintained through epigenetic mechanisms: DNA methylation and histone modifications that control which genes get switched on or off.</div>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.75rem;color:var(--accent);">Cancer Has a Hierarchy</div>
+      <div style="font-size:0.87rem;color:var(--muted);line-height:1.75;">Research revealed that tumors aren't made up of similar cells all working together — they're organized in a hierarchy, sustained by a small group of cancer stem cells at the top that drive the tumor's growth. This matters because treatments that don't target those stem cells specifically may shrink the tumor while leaving behind the cells most capable of causing it to return.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:0.75rem;color:var(--accent);">Organoids — Miniature Human Organs in a Lab</div>
+    <div style="font-size:0.87rem;color:var(--muted);line-height:1.75;max-width:800px;">One of the most significant developments from stem cell research is the organoid — a three-dimensional structure grown from stem cells that self-organizes to loosely replicate the architecture of real human organs. Unlike flat 2D cell cultures, organoids preserve the structural relationships between cells necessary to reflect what actually happens in the body. This means researchers can now study how human tissue develops and responds to disease in a lab, without relying entirely on animal models. They've also become valuable for drug development — testing candidate compounds against human-derived tissue models earlier and more accurately in the research process.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EFFECTS ON BODY -->
+<section id="effects" class="reveal">
+  <div class="section-label">Section 5</div>
+  <h2 class="section-title">Effects on the Human Body</h2>
+  <p class="section-intro">Stem cells interact with the body in powerful ways — both beneficial and, in some cases, risky. Here's what actually happens inside.</p>
+
+  <div class="effects-grid">
+    <div class="effect-card">
+      <div class="effect-icon">Heart Repair</div>
+      <div class="effect-title">Cardiac Regeneration</div>
+      <div class="effect-text">In heart disease patients, stem cells injected into injured cardiac tissue can help grow new heart muscle, improving function and aiding recovery after a heart attack.</div>
+    </div>
+    <div class="effect-card">
+      <div class="effect-icon">Blood System</div>
+      <div class="effect-title">Blood System Rebuild</div>
+      <div class="effect-text">Hematopoietic stem cell transplants rebuild the entire blood and immune system after chemotherapy destroys it — used for leukemia, lymphoma, and aplastic anemia.</div>
+    </div>
+    <div class="effect-card">
+      <div class="effect-icon">Signaling</div>
+      <div class="effect-title">Healing Signals</div>
+      <div class="effect-text">Stem cells release chemical signals that reduce swelling, promote new blood vessel formation, and accelerate tissue repair — even without directly differentiating.</div>
+    </div>
+    <div class="effect-card">
+      <div class="effect-icon">Immune</div>
+      <div class="effect-title">Immune Strengthening</div>
+      <div class="effect-text">Successful transplants can result in a stronger, fully rebuilt immune system — particularly important for patients whose immunity was severely compromised by disease or treatment.</div>
+    </div>
+    <div class="effect-card">
+      <div class="effect-icon">Rejection</div>
+      <div class="effect-title">Rejection Risk</div>
+      <div class="effect-text">When donor cells are used, the immune system may reject them, leading to complications. Strict matching and immunosuppressive drugs help manage this risk.</div>
+    </div>
+    <div class="effect-card">
+      <div class="effect-icon">Tumor Risk</div>
+      <div class="effect-title">Rare Tumor Risk</div>
+      <div class="effect-text">Some types of stem cells could in rare cases grow uncontrollably and form tumors if not properly controlled. Strict Canadian guidelines minimize this risk significantly.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROS & CONS -->
+<section id="proscons" class="section-alt reveal">
+  <div class="section-label">Section 6</div>
+  <h2 class="section-title">The Pros & Cons</h2>
+  <p class="section-intro">Like any medical technology, stem cell therapy comes with both significant advantages and real limitations worth understanding.</p>
+
+  <!-- COMPARISON SLIDER -->
+  <div class="comparison-wrap" id="comp-wrap">
+    <div class="comparison-header">
+      <div class="comparison-header-title">Side-by-Side Comparison — Drag the divider</div>
+      <div class="comparison-tabs">
+        <button class="comp-tab active" onclick="switchComp('therapy')">ESC vs iPSC</button>
+        <button class="comp-tab" onclick="switchComp('proscons')">Pros vs Cons</button>
+        <button class="comp-tab" onclick="switchComp('marrow')">Healthy vs Diseased</button>
+      </div>
+    </div>
+    <div class="comparison-body" id="comp-body">
+      <!-- Right panel (always full width behind) -->
+      <div class="comp-panel" id="comp-right-panel">
+        <div class="comp-side comp-left" id="comp-left-content">Loading...</div>
+        <div class="comp-side comp-right" id="comp-right-content">Loading...</div>
+      </div>
+      <!-- Left clip -->
+      <div class="comp-clip-left" id="comp-clip">
+        <div class="comp-panel" id="comp-left-panel">
+          <div class="comp-side comp-left" id="comp-left-content2">Loading...</div>
+          <div class="comp-side comp-right" id="comp-right-content2">Loading...</div>
+        </div>
+      </div>
+      <!-- Divider -->
+      <div class="comp-divider" id="comp-divider">
+        <div class="comp-handle">⇔</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col" style="margin-bottom:2rem; margin-top:2rem;">
+    <div class="pros-card">
+      <div class="pros-title">Advantages</div>
+      <div class="pro-item"><div class="pro-dot"></div><div>Can repair or replace damaged tissue — potentially curing diseases that currently have no other effective treatment.</div></div>
+      <div class="pro-item"><div class="pro-dot"></div><div>Many treatments use the patient's own cells (autologous), which significantly lowers the chance of immune rejection.</div></div>
+      <div class="pro-item"><div class="pro-dot"></div><div>Successfully treats serious conditions including leukemia, multiple sclerosis, and heart damage by regenerating healthy cells.</div></div>
+      <div class="pro-item"><div class="pro-dot"></div><div>Valuable in medical research — used for drug testing and to better understand how human tissues grow, develop, and heal.</div></div>
+      <div class="pro-item"><div class="pro-dot"></div><div>Future potential in personalized medicine — treatments tailored to each patient's own cells could reduce side effects significantly.</div></div>
+    </div>
+    <div class="cons-card">
+      <div class="cons-title">Disadvantages</div>
+      <div class="con-item"><div class="con-dot"></div><div>Treatments can be very expensive and are not always widely available — many therapies are still in experimental stages.</div></div>
+      <div class="con-item"><div class="con-dot"></div><div>Donor cell rejection remains a risk, potentially leading to serious complications including GVHD.</div></div>
+      <div class="con-item"><div class="con-dot"></div><div>Small risk that certain stem cells could form tumors if not properly regulated — though rare in Canada due to strict oversight.</div></div>
+      <div class="con-item"><div class="con-dot"></div><div>Ethical concerns surrounding embryonic stem cells, since obtaining them involves the destruction of embryos.</div></div>
+      <div class="con-item"><div class="con-dot"></div><div>Long-term effects of newer therapies are still being studied — uncertainty remains about safety over decades.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:700;margin-bottom:0.75rem;color:var(--accent2);">Looking Ahead</div>
+    <div style="font-size:0.88rem;color:var(--muted);line-height:1.75;">As research continues to improve, stem cells could play a major role in personalized medicine — treatments specifically designed for each individual based on their own cells. Scientists are also exploring how stem cells could eventually be used to grow full organs for transplant, which would help address the critical global shortage of donor organs. Because the technology is still developing, ongoing research, regulation, and ethical discussion are all necessary to ensure these treatments are both safe and beneficial.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ENVIRONMENT -->
+<section id="environment" class="reveal">
+  <div class="section-label">Section 7</div>
+  <h2 class="section-title">Environmental Impact</h2>
+  <p class="section-intro">Stem cell technology has environmental consequences at every stage — from lab research through to clinical use and waste disposal.</p>
+
+  <div class="impact-grid">
+    <div class="impact-card">
+      <div class="impact-icon">Research Stage</div>
+      <div class="impact-title">Research Stage</div>
+      <div class="impact-text">Labs use large volumes of single-use plastics (pipettes, flasks, tips) to maintain sterile conditions, generating significant waste. Chemicals and water used for cleaning can also impact the environment if not properly managed.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">Production</div>
+      <div class="impact-title">Production Stage</div>
+      <div class="impact-text">Stem cells must grow in highly controlled clean rooms requiring cold storage and energy-intensive equipment — leading to high electricity use and greenhouse gas emissions. Cold-chain shipping adds further emissions.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">Clinical Use</div>
+      <div class="impact-title">Clinical Use</div>
+      <div class="impact-text">Treatments require sterile supplies — gowns, syringes, IV bags, storage containers — producing significant medical waste. Hospital equipment like freezers and monitoring systems adds to the energy footprint.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">Waste</div>
+      <div class="impact-title">Waste Disposal</div>
+      <div class="impact-text">Leftover stem cells, biological materials, and chemicals require careful disposal — often through incineration or biohazard treatment, releasing greenhouse gases. Strict procedures are necessary to prevent contamination.</div>
+    </div>
+    <div class="impact-card">
+      <div class="impact-icon">Green Future</div>
+      <div class="impact-title">Moving Toward Greener Practices</div>
+      <div class="impact-text">Companies like STEMCELL Technologies are implementing ISO environmental management systems, using recyclable packaging, and exploring closed production systems that reduce emissions by up to 50% compared to older methods.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ETHICS -->
+<section id="ethics" class="section-alt reveal">
+  <div class="section-label">Section 8</div>
+  <h2 class="section-title">Moral & Ethical Issues</h2>
+  <p class="section-intro">Stem cell technology raises important questions about where cells come from, who has access, and how far medicine should go. Click each issue to learn more.</p>
+
+  <div style="max-width:720px;">
+    <div class="ethics-item" onclick="toggleEthics(this)">
+      <div class="ethics-header">
+        <div class="ethics-q">The Embryo Debate</div>
+        <div class="ethics-arrow">↓</div>
+      </div>
+      <div class="ethics-body">
+        <div class="ethics-body-inner">The use of embryonic stem cells is controversial because it involves the destruction of embryos. In Canada, strict regulations are in place — only leftover embryos from in vitro fertilization (IVF) can be used, and only with full donor consent. Most modern treatments now use adult stem cells or iPSCs, which avoid this issue entirely.</div>
+      </div>
+    </div>
+    <div class="ethics-item" onclick="toggleEthics(this)">
+      <div class="ethics-header">
+        <div class="ethics-q">Informed Consent</div>
+        <div class="ethics-arrow">↓</div>
+      </div>
+      <div class="ethics-body">
+        <div class="ethics-body-inner">Donors must give fully informed consent before their cells are used — meaning they understand exactly how those cells will be used in research or treatment. Patients also need to be clearly informed about the risks, benefits, and possible outcomes of any stem cell therapy before agreeing to it.</div>
+      </div>
+    </div>
+    <div class="ethics-item" onclick="toggleEthics(this)">
+      <div class="ethics-header">
+        <div class="ethics-q">Access & Equity</div>
+        <div class="ethics-arrow">↓</div>
+      </div>
+      <div class="ethics-body">
+        <div class="ethics-body-inner">Stem cell treatments are often expensive and only available at specialized research hospitals, meaning not all patients have equal access. In Canada, the government reviews new therapies to ensure they're safe, effective, and fairly distributed. Patients are also warned against "stem cell tourism" — travelling abroad for unproven or unsafe treatments.</div>
+      </div>
+    </div>
+    <div class="ethics-item" onclick="toggleEthics(this)">
+      <div class="ethics-header">
+        <div class="ethics-q">Where Is the Line?</div>
+        <div class="ethics-arrow">↓</div>
+      </div>
+      <div class="ethics-body">
+        <div class="ethics-body-inner">Some people believe that using stem cells to alter or repair the human body crosses a moral line. Because of this, Canadian research operates under strict ethical guidelines designed to ensure the technology is used responsibly, focusing on reducing suffering while protecting patient safety and human rights.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SCIENTISTS -->
+<section id="scientists" class="reveal">
+  <div class="section-label">Featured Researchers</div>
+  <h2 class="section-title">Canadians Leading the Way</h2>
+  <p class="section-intro">Two remarkable Canadian scientists whose careers are defined by stem cell research.</p>
+
+  <div class="scientists-grid">
+    <div class="scientist-card">
+      <div class="scientist-avatar">JD</div>
+      <div class="scientist-name">Dr. John E. Dick</div>
+      <div class="scientist-role">Cancer Stem Cell Pioneer</div>
+      <div class="scientist-info">
+        <div class="info-row">
+          <div class="info-label">From</div>
+          <div class="info-value">Rural Winnipeg, Manitoba, Canada</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Education</div>
+          <div class="info-value">Ph.D. — University of Manitoba; Postdoc — Ontario Cancer Institute, Toronto</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Works At</div>
+          <div class="info-value">Princess Margaret Cancer Centre and McEwen Centre for Regenerative Medicine, UHN; Professor of Molecular Genetics, University of Toronto</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Known For</div>
+          <div class="info-value">First scientist to identify cancer stem cells in human leukemia (1994), proving tumors are organized in a hierarchy. His discovery changed how cancer is treated globally. Received the Canada Gairdner International Award in 2022.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scientist-card">
+      <div class="scientist-avatar" style="background:linear-gradient(135deg,var(--accent2),var(--accent3));">HA</div>
+      <div class="scientist-name">Dr. Harold Atkins</div>
+      <div class="scientist-role">Stem Cell Transplant Clinician</div>
+      <div class="scientist-info">
+        <div class="info-row">
+          <div class="info-label">From</div>
+          <div class="info-value">Ottawa, Ontario, Canada</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Education</div>
+          <div class="info-value">B.Medical Science and M.D. — University of Ottawa; specialized training at University of Ottawa, University of Washington, and Ontario Cancer Institute</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Works At</div>
+          <div class="info-value">The Ottawa Hospital — Transplant and Cell Therapy Program; Senior Clinician Investigator, Ottawa Hospital Research Institute; Associate Professor, University of Ottawa</div>
+        </div>
+        <div class="info-row">
+          <div class="info-label">Known For</div>
+          <div class="info-value">Treats patients with leukemia, multiple sclerosis, and other serious blood and immune diseases using hematopoietic stem cell transplants. Researches ways to make transplant procedures safer and more effective.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- QUIZ -->
+<section id="quiz" class="section-alt reveal">
+  <div class="section-label">Test Your Knowledge</div>
+  <h2 class="section-title">Quick Quiz</h2>
+  <p class="section-intro">Think you've got it? Test what you've learned about stem cells.</p>
+
+  <div class="quiz-container">
+    <div class="quiz-progress" id="quiz-progress"></div>
+    <div id="quiz-content"></div>
+  </div>
+</section>
+
+<footer>
+  <div style="margin-bottom:0.5rem;">
+    <strong>Stem Cell Technology — Medical Moment</strong>
+  </div>
+  <div>Biology · Cellular Technologies in Science</div>
+  <div style="margin-top:0.5rem; font-size:0.75rem;">Built for educational purposes · Information sourced from Mayo Clinic, PMC/NCBI, Canadian Encyclopedia, and peer-reviewed literature</div>
+</footer>
+
+<script>
+  // ── PROGRESS BAR ──
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.body.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  });
+
+  // ── PARTICLES ──
+  const container = document.getElementById('particles');
+  const colors = ['rgba(0,201,255,0.5)', 'rgba(123,97,255,0.5)', 'rgba(0,255,157,0.4)'];
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 8 + 4;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*8}s;
+      filter: blur(${Math.random()*2}px);
+    `;
+    container.appendChild(p);
+  }
+
+  // ── CELL DIVISION CANVAS ──
+  (function() {
+    const canvas = document.getElementById('cell-canvas');
+    const ctx = canvas.getContext('2d');
+    let cells = [];
+    let W, H;
+
+    function resize() {
+      W = canvas.width = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Cell {
+      constructor(x, y, r, color, vx, vy) {
+        this.x = x || Math.random() * W;
+        this.y = y || Math.random() * H;
+        this.r = r || Math.random() * 18 + 10;
+        this.targetR = this.r;
+        this.color = color || colors[Math.floor(Math.random() * colors.length)];
+        this.vx = vx !== undefined ? vx : (Math.random() - 0.5) * 0.4;
+        this.vy = vy !== undefined ? vy : (Math.random() - 0.5) * 0.4;
+        this.phase = Math.random() * Math.PI * 2;
+        this.divideTimer = Math.random() * 400 + 200;
+        this.dividing = false;
+        this.divideProgress = 0;
+        this.alpha = 0;
+        this.fadeIn = true;
+        this.nucleus = { x: 0, y: 0, r: this.r * 0.38 };
+      }
+
+      update() {
+        if (this.fadeIn) {
+          this.alpha = Math.min(1, this.alpha + 0.02);
+          if (this.alpha >= 1) this.fadeIn = false;
+        }
+        this.x += this.vx;
+        this.y += this.vy;
+        if (this.x < -this.r * 2) this.x = W + this.r;
+        if (this.x > W + this.r * 2) this.x = -this.r;
+        if (this.y < -this.r * 2) this.y = H + this.r;
+        if (this.y > H + this.r * 2) this.y = -this.r;
+        this.phase += 0.015;
+        this.r = this.targetR + Math.sin(this.phase) * 1.5;
+
+        if (!this.dividing) {
+          this.divideTimer--;
+          if (this.divideTimer <= 0 && cells.length < 25) {
+            this.dividing = true;
+            this.divideProgress = 0;
+          }
+        } else {
+          this.divideProgress += 0.012;
+          if (this.divideProgress >= 1) {
+            this.dividing = false;
+            this.divideTimer = Math.random() * 500 + 300;
+            if (cells.length < 25) {
+              cells.push(new Cell(
+                this.x + this.targetR * 1.5,
+                this.y,
+                this.targetR * 0.75,
+                this.color,
+                -this.vx * 0.8,
+                this.vy * 0.8
+              ));
+            }
+          }
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha * 0.65;
+
+        if (this.dividing) {
+          const sep = this.divideProgress * this.targetR * 0.9;
+          // left cell
+          ctx.beginPath();
+          ctx.ellipse(this.x - sep * 0.5, this.y, this.targetR * (1 - this.divideProgress * 0.15), this.targetR, 0, 0, Math.PI * 2);
+          const gL = ctx.createRadialGradient(this.x - sep * 0.5 - 3, this.y - 3, 1, this.x - sep * 0.5, this.y, this.targetR);
+          gL.addColorStop(0, this.color.replace('0.5', '0.7').replace('0.4', '0.6'));
+          gL.addColorStop(1, this.color.replace('0.5', '0.15').replace('0.4', '0.1'));
+          ctx.fillStyle = gL;
+          ctx.fill();
+          // right cell
+          ctx.beginPath();
+          ctx.ellipse(this.x + sep * 0.5, this.y, this.targetR * (1 - this.divideProgress * 0.15), this.targetR, 0, 0, Math.PI * 2);
+          const gR = ctx.createRadialGradient(this.x + sep * 0.5 - 3, this.y - 3, 1, this.x + sep * 0.5, this.y, this.targetR);
+          gR.addColorStop(0, this.color.replace('0.5', '0.7').replace('0.4', '0.6'));
+          gR.addColorStop(1, this.color.replace('0.5', '0.15').replace('0.4', '0.1'));
+          ctx.fillStyle = gR;
+          ctx.fill();
+        } else {
+          // normal cell
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+          const g = ctx.createRadialGradient(this.x - 3, this.y - 3, 1, this.x, this.y, this.r);
+          g.addColorStop(0, this.color.replace('0.5', '0.55').replace('0.4', '0.5'));
+          g.addColorStop(1, this.color.replace('0.5', '0.08').replace('0.4', '0.06'));
+          ctx.fillStyle = g;
+          ctx.fill();
+          ctx.strokeStyle = this.color.replace('0.5','0.3').replace('0.4','0.25');
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          // nucleus
+          ctx.beginPath();
+          ctx.arc(this.x + this.r * 0.1, this.y - this.r * 0.05, this.r * 0.36, 0, Math.PI * 2);
+          ctx.fillStyle = this.color.replace('0.5','0.2').replace('0.4','0.18');
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 12; i++) cells.push(new Cell());
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      cells.forEach(c => { c.update(); c.draw(); });
+      if (cells.length > 25) cells.splice(0, cells.length - 25);
+      requestAnimationFrame(animate);
+    }
+    animate();
+  })();
+
+  // ── STATS COUNTERS ──
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.dataset.prefix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const t = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const current = Math.round(eased * target);
+      el.textContent = prefix + current.toLocaleString() + suffix;
+      if (t < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+
+  // ── REVEAL ON SCROLL ──
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        // trigger counters in this section
+        e.target.querySelectorAll('[data-target]').forEach(el => {
+          if (!el.dataset.counted) {
+            el.dataset.counted = '1';
+            animateCounter(el);
+          }
+        });
+      }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => observer.observe(r));
+
+  // ── STEM CELL TYPES ──
+  const typeData = {
+    esc: {
+      name: 'Embryonic Stem Cells (ESCs)',
+      tag: 'PLURIPOTENT',
+      text: 'Derived from the inner cell mass of early-stage blastocysts (fertilized eggs at around 4–5 days of development). These cells are pluripotent, meaning they can become virtually any of the 200+ specialized cell types in the human body — muscle, nerve, blood, organ tissue, and more. Their versatility makes them powerful, though their use raises ethical questions about embryo use.'
+    },
+    adult: {
+      name: 'Adult (Somatic) Stem Cells',
+      tag: 'MULTIPOTENT',
+      text: 'Found in tissues like bone marrow, adipose tissue, and the gut lining, adult stem cells are multipotent — they can produce certain types of specialized cells but are more restricted than ESCs. A hematopoietic stem cell in bone marrow, for instance, can produce all types of blood cells but won\'t become a neuron or skin cell. They\'re already used routinely in clinical settings and carry no ethical concerns.'
+    },
+    ipsc: {
+      name: 'Induced Pluripotent Stem Cells (iPSCs)',
+      tag: 'REPROGRAMMED',
+      text: 'Adult somatic cells that have been reprogrammed back into a pluripotent state in a lab through the forced expression of specific transcription factors — most notably Oct4, Sox2, Klf4, and c-Myc (identified by Yamanaka in 2006). iPSCs combine the developmental potential of ESCs with the ability to use the patient\'s own cells, eliminating both ethical concerns and immune rejection risk.'
+    }
+  };
+
+  function showType(key) {
+    document.querySelectorAll('.type-tab').forEach(t => t.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    const d = typeData[key];
+    document.getElementById('type-name').textContent = d.name;
+    document.getElementById('type-tag').textContent = d.tag;
+    document.getElementById('type-text').textContent = d.text;
+  }
+
+  // ── DIFFERENTIATION SIMULATOR ──
+  const simInfo = {
+    neuron: {
+      label: 'Neuron (Nerve Cell)',
+      color: '#7b61ff',
+      desc: '<strong>Neuron:</strong> Specialized for transmitting electrical signals throughout the nervous system. Neurons form the brain, spinal cord, and peripheral nervous system. A stem cell differentiates into a neuron through exposure to specific growth factors like NGF (nerve growth factor), developing long axons and branching dendrites.'
+    },
+    blood: {
+      label: 'Red Blood Cell',
+      color: '#ff6b6b',
+      desc: '<strong>Red Blood Cell (Erythrocyte):</strong> Transports oxygen from the lungs to tissues throughout the body. Hematopoietic stem cells in the bone marrow continuously produce billions of red blood cells per day through a process called erythropoiesis. They lose their nucleus upon maturation.'
+    },
+    muscle: {
+      label: 'Muscle Cell',
+      color: '#00c9ff',
+      desc: '<strong>Muscle Cell (Myocyte):</strong> Contracts to produce movement. Mesenchymal stem cells can differentiate into skeletal, cardiac, or smooth muscle cells. This pathway is activated by transcription factors like MyoD, producing the long, striated fibers visible in skeletal muscle.'
+    },
+    bone: {
+      label: 'Bone Cell (Osteoblast)',
+      color: '#ffd166',
+      desc: '<strong>Osteoblast:</strong> Builds and maintains bone matrix by secreting collagen and calcium phosphate. Mesenchymal stem cells differentiate into osteoblasts via the Wnt signaling pathway. These cells are critical for fracture healing and bone remodeling throughout life.'
+    },
+    skin: {
+      label: 'Skin Cell (Keratinocyte)',
+      color: '#00ff9d',
+      desc: '<strong>Keratinocyte:</strong> The primary cell type in the epidermis, forming the outer protective barrier of the skin. Epidermal stem cells in the basal layer continuously regenerate, replacing surface cells that shed over a 2–4 week cycle. They produce keratin proteins for structural strength.'
+    },
+    liver: {
+      label: 'Liver Cell (Hepatocyte)',
+      color: '#ff9f1c',
+      desc: '<strong>Hepatocyte:</strong> Performs over 500 metabolic functions — filtering toxins, producing bile, and regulating blood sugar. The liver has remarkable regenerative capacity, partially driven by hepatic progenitor stem cells. iPSC-derived hepatocytes are now used in drug toxicity testing.'
+    }
+  };
+
+  let simCanvas = document.getElementById('sim-canvas');
+  let simCtx = simCanvas.getContext('2d');
+  let simPhase = 0;
+  let simTarget = null;
+  let simTransition = 0;
+  let simAnimId = null;
+
+  function drawStemCell(ctx, cx, cy, r, progress, targetColor) {
+    ctx.clearRect(0, 0, 140, 140);
+
+    // base color interpolated
+    const baseColor = '#00c9ff';
+    const tc = targetColor || baseColor;
+
+    // outer glow
+    const glow = ctx.createRadialGradient(cx, cy, r * 0.5, cx, cy, r * 1.4);
+    const glowAlpha = 0.15 + progress * 0.1;
+    glow.addColorStop(0, tc + '30');
+    glow.addColorStop(1, 'transparent');
+    ctx.beginPath();
+    ctx.arc(cx, cy, r * 1.4, 0, Math.PI * 2);
+    ctx.fillStyle = glow;
+    ctx.fill();
+
+    // cell body wobble
+    const wobble = Math.sin(simPhase * 2) * 3 * (1 - progress);
+    ctx.beginPath();
+    ctx.ellipse(cx + wobble, cy, r - wobble * 0.3, r + wobble * 0.3, simPhase * 0.1, 0, Math.PI * 2);
+    const bodyGrad = ctx.createRadialGradient(cx - r * 0.3, cy - r * 0.3, 2, cx, cy, r);
+    bodyGrad.addColorStop(0, interpolateColor('#00c9ff', tc, progress) + 'cc');
+    bodyGrad.addColorStop(1, interpolateColor('#00c9ff', tc, progress) + '22');
+    ctx.fillStyle = bodyGrad;
+    ctx.fill();
+    ctx.strokeStyle = interpolateColor('#00c9ff', tc, progress) + '88';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // nucleus
+    const nucR = r * (0.38 - progress * 0.08);
+    ctx.beginPath();
+    ctx.arc(cx + r * 0.1, cy - r * 0.05, nucR, 0, Math.PI * 2);
+    ctx.fillStyle = interpolateColor('#00c9ff', tc, progress) + '44';
+    ctx.fill();
+    ctx.strokeStyle = interpolateColor('#00c9ff', tc, progress) + '66';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    // differentiation: grow extensions
+    if (progress > 0.3) {
+      const extCount = Math.floor(progress * 6);
+      for (let i = 0; i < extCount; i++) {
+        const angle = (i / 6) * Math.PI * 2 + simPhase * 0.05;
+        const extLen = (progress - 0.3) / 0.7 * r * 0.9;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(angle) * r * 0.85, cy + Math.sin(angle) * r * 0.85);
+        ctx.lineTo(cx + Math.cos(angle) * (r + extLen), cy + Math.sin(angle) * (r + extLen));
+        ctx.strokeStyle = tc + '80';
+        ctx.lineWidth = 2.5 - i * 0.1;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        // tip dot
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(angle) * (r + extLen), cy + Math.sin(angle) * (r + extLen), 3, 0, Math.PI * 2);
+        ctx.fillStyle = tc + 'aa';
+        ctx.fill();
+      }
+    }
+  }
+
+  function interpolateColor(a, b, t) {
+    // simple hex interpolation
+    const parse = h => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
+    const toHex = v => v.toString(16).padStart(2,'0');
+    if (!b || b.length < 7) return a;
+    try {
+      const [ar,ag,ab] = parse(a);
+      const [br,bg,bb] = parse(b);
+      return '#' + toHex(Math.round(ar + (br-ar)*t)) + toHex(Math.round(ag + (bg-ag)*t)) + toHex(Math.round(ab + (bb-ab)*t));
+    } catch(e) { return a; }
+  }
+
+  function simLoop() {
+    simPhase += 0.04;
+    if (simTarget) {
+      simTransition = Math.min(1, simTransition + 0.018);
+    } else {
+      simTransition = Math.max(0, simTransition - 0.03);
+    }
+    drawStemCell(simCtx, 70, 70, 48, simTransition, simTarget ? simInfo[simTarget].color : null);
+    simAnimId = requestAnimationFrame(simLoop);
+  }
+  simLoop();
+
+  function differentiate(type, btn) {
+    document.querySelectorAll('.sim-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    if (simTarget === type) {
+      simTarget = null;
+      simTransition = 0;
+      document.getElementById('sim-info').innerHTML = 'Select a cell type above to begin differentiation. The stem cell will transform to show what it becomes.';
+      btn.classList.remove('active');
+      return;
+    }
+    simTarget = type;
+    simTransition = 0;
+    const info = simInfo[type];
+    document.getElementById('sim-info').innerHTML = info.desc;
+  }
+
+  // ── TIMELINE ──
+  function toggleTimeline(el) {
+    const body = el.querySelector('.timeline-body');
+    const toggle = el.querySelector('.timeline-toggle');
+    const isOpen = body.classList.contains('open');
+    body.classList.toggle('open', !isOpen);
+    toggle.textContent = isOpen ? 'Click to expand ↓' : 'Click to collapse ↑';
+  }
+
+  // ── ETHICS ACCORDION ──
+  function toggleEthics(el) {
+    const body = el.querySelector('.ethics-body');
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.ethics-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.ethics-body').classList.remove('open');
+    });
+    if (!isOpen) {
+      el.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  // ── COMPARISON SLIDER ──
+  const compData = {
+    therapy: {
+      leftLabel: 'EMBRYONIC STEM CELLS (ESCs)',
+      rightLabel: 'INDUCED PLURIPOTENT (iPSCs)',
+      leftTitle: 'Natural Pluripotency',
+      rightTitle: 'Engineered Pluripotency',
+      leftItems: [
+        'Derived from early-stage blastocyst embryos',
+        'Naturally pluripotent — can become any cell type',
+        'Raises ethical concerns about embryo destruction',
+        'Risk of immune rejection in patients',
+        'Not the patient\'s own cells — donor required',
+      ],
+      rightItems: [
+        'Reprogrammed from the patient\'s own adult cells',
+        'Same pluripotency as ESCs after Yamanaka reprogramming',
+        'No embryos used — avoids ethical concerns',
+        'No immune rejection risk — matched to the patient',
+        'Personalized medicine potential is much higher',
+      ]
+    },
+    proscons: {
+      leftLabel: 'LIMITATIONS',
+      rightLabel: 'ADVANTAGES',
+      leftTitle: 'What Can Go Wrong',
+      rightTitle: 'What Can Go Right',
+      leftItems: [
+        'Expensive — not accessible to all patients',
+        'Risk of graft-versus-host disease (GVHD) with donor cells',
+        'Long recovery — immune system rebuilding takes months',
+        'Rare tumor risk from uncontrolled cell growth',
+        'Many therapies still experimental and unproven',
+      ],
+      rightItems: [
+        'Can actually cure — not just manage symptoms',
+        'Autologous transplants use your own cells, no rejection',
+        'Successfully treats leukemia, MS, heart disease',
+        'Enables higher-dose chemo that would otherwise be unsafe',
+        'Rapidly advancing — new therapies emerging every year',
+      ]
+    },
+    marrow: {
+      leftLabel: 'DISEASED BONE MARROW',
+      rightLabel: 'HEALTHY BONE MARROW',
+      leftTitle: 'Before Treatment',
+      rightTitle: 'After Engraftment',
+      leftItems: [
+        'Cancerous or dysfunctional stem cells dominate',
+        'Production of normal blood cells is impaired',
+        'Immune system may be compromised or overactive',
+        'Leukemia: malignant cells crowd out healthy ones',
+        'Patient experiences fatigue, bleeding, infection risk',
+      ],
+      rightItems: [
+        'Transplanted stem cells migrate and establish in marrow',
+        'New healthy blood cells begin forming within 10–21 days',
+        'Immune system gradually rebuilt over 6–12 months',
+        'Normal production of red cells, white cells, platelets',
+        'Patient regains energy, immune protection, and health',
+      ]
+    }
+  };
+
+  let currentComp = 'therapy';
+  let isDragging = false;
+  let compPos = 50;
+
+  function renderComp() {
+    const d = compData[currentComp];
+    function makeContent(side) {
+      const items = side === 'left' ? d.leftItems : d.rightItems;
+      const label = side === 'left' ? d.leftLabel : d.rightLabel;
+      const title = side === 'left' ? d.leftTitle : d.rightTitle;
+      const dotClass = side === 'left' ? 'comp-dot comp-dot-red' : 'comp-dot comp-dot-green';
+      return `
+        <div class="comp-side-label">${label}</div>
+        <div class="comp-side-title">${title}</div>
+        ${items.map(i => `<div class="comp-item"><div class="${dotClass}"></div><div>${i}</div></div>`).join('')}
+      `;
+    }
+    // left content (both copies)
+    document.getElementById('comp-left-content').innerHTML = makeContent('left');
+    document.getElementById('comp-left-content2').innerHTML = makeContent('left');
+    // right content (both copies)
+    document.getElementById('comp-right-content').innerHTML = makeContent('right');
+    document.getElementById('comp-right-content2').innerHTML = makeContent('right');
+  }
+
+  function setCompPos(pct) {
+    compPos = Math.max(10, Math.min(90, pct));
+    document.getElementById('comp-divider').style.left = compPos + '%';
+    document.getElementById('comp-clip').style.right = (100 - compPos) + '%';
+  }
+
+  function switchComp(key) {
+    currentComp = key;
+    document.querySelectorAll('.comp-tab').forEach(t => t.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    renderComp();
+  }
+
+  const body = document.getElementById('comp-body');
+  const divider = document.getElementById('comp-divider');
+
+  divider.addEventListener('mousedown', (e) => { isDragging = true; e.preventDefault(); });
+  body.addEventListener('touchstart', (e) => { isDragging = true; }, { passive: true });
+
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const rect = body.getBoundingClientRect();
+    const pct = ((e.clientX - rect.left) / rect.width) * 100;
+    setCompPos(pct);
+  });
+  document.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const rect = body.getBoundingClientRect();
+    const pct = ((e.touches[0].clientX - rect.left) / rect.width) * 100;
+    setCompPos(pct);
+  }, { passive: true });
+  document.addEventListener('mouseup', () => { isDragging = false; });
+  document.addEventListener('touchend', () => { isDragging = false; });
+
+  renderComp();
+  setCompPos(50);
+
+  // ── QUIZ ──
+  const questions = [
+    {
+      q: 'What does it mean for a stem cell to be "pluripotent"?',
+      options: ['It can only produce blood cells', 'It can become virtually any cell type in the body', 'It has already differentiated', 'It comes from adult tissue only'],
+      answer: 1,
+      explain: 'Pluripotent stem cells can become any of the 200+ specialized cell types in the human body.'
+    },
+    {
+      q: 'What is the conditioning phase before a stem cell transplant?',
+      options: ['Physical therapy to strengthen the body', 'High-dose chemotherapy to clear diseased bone marrow', 'The actual stem cell infusion', 'A period of rest at home'],
+      answer: 1,
+      explain: 'Conditioning usually involves high-dose chemotherapy (sometimes with radiation) to eliminate diseased cells and make room for new stem cells.'
+    },
+    {
+      q: 'What is graft-versus-host disease (GVHD)?',
+      options: ['When the body rejects the transplant entirely', 'When donor stem cells attack the patient\'s own body', 'A side effect of chemotherapy drugs', 'When stem cells form tumors'],
+      answer: 1,
+      explain: 'GVHD occurs when transplanted immune cells from a donor mistake the patient\'s own body as foreign and begin attacking it.'
+    },
+    {
+      q: 'Why are induced pluripotent stem cells (iPSCs) significant?',
+      options: ['They come from embryos', 'They only work for blood diseases', 'They use the patient\'s own cells, avoiding rejection and ethical concerns', 'They are faster to produce than other types'],
+      answer: 2,
+      explain: 'iPSCs use the patient\'s own cells reprogrammed in a lab — combining ESC versatility with no rejection risk and no embryo use.'
+    },
+    {
+      q: 'What did Dr. John Dick discover in 1994?',
+      options: ['The first induced pluripotent stem cell', 'Cancer stem cells in human leukemia', 'The bone marrow transplant procedure', 'A cure for multiple sclerosis'],
+      answer: 1,
+      explain: 'Dr. Dick was the first to identify cancer stem cells in human leukemia, showing that tumors are organized in a hierarchy driven by rare stem-like cells.'
+    },
+    {
+      q: 'How long can full immune recovery take after a stem cell transplant?',
+      options: ['A few days', '2–3 weeks', '6–12 months or longer', 'Exactly 100 days'],
+      answer: 2,
+      explain: 'It can take 6 to 12 months, or even longer, for blood counts to normalize and the immune system to function reliably again.'
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+
+  function buildProgress() {
+    const prog = document.getElementById('quiz-progress');
+    prog.innerHTML = questions.map((_, i) => `<div class="quiz-dot ${i < current ? 'done' : i === current ? 'current' : ''}"></div>`).join('');
+  }
+
+  function renderQuestion() {
+    answered = false;
+    buildProgress();
+    const q = questions[current];
+    document.getElementById('quiz-content').innerHTML = `
+      <div class="quiz-question">${current + 1} / ${questions.length} — ${q.q}</div>
+      <div class="quiz-options">
+        ${q.options.map((o, i) => `<button class="quiz-option" onclick="answer(${i})">${o}</button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+    `;
+  }
+
+  function answer(idx) {
+    if (answered) return;
+    answered = true;
+    const q = questions[current];
+    const buttons = document.querySelectorAll('.quiz-option');
+    const feedback = document.getElementById('quiz-feedback');
+    buttons.forEach(b => b.disabled = true);
+    if (idx === q.answer) {
+      score++;
+      buttons[idx].classList.add('correct');
+      feedback.textContent = 'Correct. ' + q.explain;
+      feedback.className = 'quiz-feedback correct';
+    } else {
+      buttons[idx].classList.add('wrong');
+      buttons[q.answer].classList.add('correct');
+      feedback.textContent = 'Not quite. ' + q.explain;
+      feedback.className = 'quiz-feedback wrong';
+    }
+    setTimeout(() => {
+      current++;
+      if (current < questions.length) renderQuestion();
+      else showScore();
+    }, 1800);
+  }
+
+  function showScore() {
+    buildProgress();
+    const pct = Math.round((score / questions.length) * 100);
+    const msg = pct === 100 ? 'Perfect score.' : pct >= 70 ? 'Strong result.' : pct >= 50 ? 'Good effort — keep reviewing.' : 'Keep studying, you\'ve got this.';
+    document.getElementById('quiz-content').innerHTML = `
+      <div class="quiz-score">
+        <div class="quiz-score-num">${score}/${questions.length}</div>
+        <div style="font-size:1.1rem;margin:0.5rem 0 1rem;color:var(--muted);">${pct}% · ${msg}</div>
+        <button class="btn btn-primary" onclick="restartQuiz()">Try Again</button>
+      </div>
+    `;
+  }
+
+  function restartQuiz() {
+    current = 0; score = 0;
+    renderQuestion();
+  }
+
+  renderQuestion();
+</script>
+</body>
+</html>
